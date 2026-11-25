@@ -34,6 +34,7 @@ alias rm='rm -i'
 alias grep='grep --color=auto'
 alias diff='diff --color=auto'
 alias tmux='tmux -2'
+alias k9s='k9s --readonly'
 
 # User binary path
 export PATH="$PATH:$HOME/.local/bin"
