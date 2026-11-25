@@ -1,4 +1,7 @@
 # fzf shell integration requires fzf 0.48 or newer.
+# Restoring fzf's saved ZLE options requires a terminal.
+[[ -o interactive && -t 0 && -t 1 ]] || return 0
+
 if (( $+commands[fzf] )); then
     () {
         local integration
