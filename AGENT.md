@@ -17,7 +17,7 @@
 - Run `./tests/run.sh` and `./tests/lint.sh` in Docker and check `git diff --check`
   for installer or test changes. Use a temporary HOME for installation checks;
   do not apply configurations to the real home unless explicitly requested.
-  Do not install test dependencies on the host with pacman.
+  Do not install test dependencies on the host.
 - Keep tests in `tests/cases/` and use the Dockerfile at
   `tests/docker/Dockerfile`. Keep ShellCheck settings in `.shellcheckrc`
   rather than adding configuration comments to installers.
