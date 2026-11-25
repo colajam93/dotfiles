@@ -28,6 +28,12 @@
 - Keep private Git settings in `~/.config/git/private.conf`; track only its
   include directive, not the private file contents.
 - Each commit message must be one English line, with no body or trailers.
-  Prefix changes within `dotfiles/<category>/` with `<category>:`. Keep permission
-  changes, test additions, and unrelated documentation changes in separate
-  commits. Push only when explicitly requested.
+  Check `git log -10 --format=%s` before writing the message and follow the
+  existing style: `<category>: <Capitalized imperative summary>` for changes
+  within `dotfiles/<category>/`. Use the directory category, not the tool name
+  or a Conventional Commits type. For example, a change to
+  `dotfiles/shell/zsh/fzf.zsh` uses `shell: Skip fzf integration without a terminal`,
+  not `fix(zsh): ...`. Use `test:` for test changes; root documentation changes
+  may use an unprefixed imperative summary, as in the existing history.
+  Keep permission changes, test additions, and unrelated documentation changes
+  in separate commits. Push only when explicitly requested.
