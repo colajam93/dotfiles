@@ -42,9 +42,13 @@ PSFzf handles history deduplication and multiline records. PSReadLine's
 History remains separate from zsh. Terminal title and directory notifications
 are intentionally omitted.
 
-Machine-specific settings belong in `$HOME/.shell/private.ps1`, outside this
-checkout. It is loaded after environment defaults and before interactive
-bindings and integrations. For example:
+Machine-specific settings belong in `private.ps1` beside
+`$PROFILE.CurrentUserAllHosts`, normally `Documents/PowerShell/private.ps1`.
+Resolve its location with
+`Join-Path (Split-Path $PROFILE.CurrentUserAllHosts -Parent) 'private.ps1'`
+to account for redirected Documents folders. This file lives outside the
+checkout, so no `.gitignore` entry is needed. It is loaded after environment
+defaults and before interactive bindings and integrations. For example:
 
 ```powershell
 $env:GHQ_ROOT = 'D:\work\ghq'
