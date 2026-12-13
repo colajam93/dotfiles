@@ -1,7 +1,16 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = false
-format = '$kubernetes${env_var.AWS_VAULT}$hostname$time$character$directory$git_branch$git_status'
+format = '$shell$kubernetes${env_var.AWS_VAULT}$hostname$time$character$directory$git_branch$git_status'
+
+# Mark only PowerShell; WSL zsh shares this file and stays unchanged.
+[shell]
+disabled = false
+format = '$indicator'
+powershell_indicator = '[ PS ](bold white bg:blue) '
+pwsh_indicator = '[ PS ](bold white bg:blue) '
+zsh_indicator = ''
+bash_indicator = ''
 
 [env_var.AWS_VAULT]
 format = '[$env_value]($style) '
