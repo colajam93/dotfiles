@@ -2,7 +2,24 @@ function! DotfilesPlugins(manifest) abort
     let g:dotfiles_missing_plugins = []
     let l:manager = expand('~/.vim/autoload/plug.vim')
 
-    " Use vim-plug only if it is already installed; startup never downloads it.
+    " Bootstrap vim-plug using the official automatic-installation recipe.
+    " https://github.com/junegunn/vim-plug/wiki/tips#automatic-installation
+    if !filereadable(l:manager)
+        if executable('curl')
+            " Publish only a complete download so a failed attempt can be retried.
+            let l:download = l:manager . '.tmp'
+            call system('curl -fLo ' . shellescape(l:download)
+                        \ . ' --create-dirs --connect-timeout 10 --max-time 60 '
+                        \ . 'https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim')
+            if v:shell_error != 0 || rename(l:download, l:manager) != 0
+                call delete(l:download)
+                echomsg 'dotfiles: vim-plug download failed; restart Vim to retry'
+            endif
+        else
+            echomsg 'dotfiles: curl is required to install vim-plug automatically'
+        endif
+    endif
+
     if filereadable(l:manager)
         execute 'source' fnameescape(l:manager)
         call plug#begin(expand('~/.vim/plugged'))
