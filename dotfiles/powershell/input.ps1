@@ -2,6 +2,9 @@
 Import-Module PSReadLine -ErrorAction Ignore
 if (-not (Get-Module PSReadLine)) { return }
 Set-PSReadLineOption -EditMode Emacs -BellStyle None -HistoryNoDuplicates -HistorySaveStyle SaveIncrementally -MaximumHistoryCount 50000
+# Match zsh's WORDCHARS='' for ASCII punctuation, including path separators and '_'.
+Set-PSReadLineOption -WordDelimiters ' !"#$%&''()*+,-./:;<=>?@[\]^_`{|}~'
+Set-PSReadLineKeyHandler -Chord Ctrl+w -Function BackwardKillWord
 Set-PSReadLineKeyHandler -Chord Tab -Function MenuComplete
 Set-PSReadLineKeyHandler -Chord Shift+Tab -Function TabCompletePrevious
 Set-PSReadLineKeyHandler -Chord Ctrl+RightArrow -Function ForwardWord
