@@ -48,6 +48,11 @@ else
 fi
 export SYSTEMD_EDITOR=$EDITOR
 
+# GPG
+if [[ -t 0 ]]; then
+    export GPG_TTY="$(tty)"
+fi
+
 # Python
 export PIPENV_VENV_IN_PROJECT=1
 
