@@ -42,6 +42,7 @@ export PATH="$PATH:$HOME/.local/bin"
 # Editor
 if command -v nvim >/dev/null 2>&1; then
     export EDITOR=nvim
+    alias vim=nvim
 else
     export EDITOR=vim
 fi
