@@ -13,11 +13,21 @@ if [[ -x $HOME/.local/bin/mise ]]; then
     eval "$("$HOME/.local/bin/mise" activate zsh)"
 fi
 
+# git-wt wraps git so that 'git wt <branch>' can cd into the worktree.
+if (( $+commands[git-wt] )); then
+    eval "$(git-wt --init zsh)"
+fi
+
 # AWS's official completion uses zsh's builtin Bash compatibility layer.
 if (( $+commands[aws_completer] )); then
     autoload -Uz bashcompinit
     bashcompinit
     complete -C aws_completer aws
+fi
+
+# The Cloud SDK ships completion for gcloud, gsutil and bq next to bin/.
+if (( $+commands[gcloud] )) && [[ -r ${commands[gcloud]:A:h:h}/completion.zsh.inc ]]; then
+    source "${commands[gcloud]:A:h:h}/completion.zsh.inc"
 fi
 
 source "$HOME/.shell/zsh/fzf.zsh"
